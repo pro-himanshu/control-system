@@ -1,0 +1,25 @@
+<mujoco model="cart and inverted pole">
+  <compiler angle="radian"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="RK4"/>
+  <visual><global offwidth="1200" offheight="600"/></visual>
+  <default><geom contype="0" conaffinity="0"/></default>
+  <worldbody>
+    <light pos="-1 -2 3" dir="0.3 0.5 -1" directional="true"/>
+    <geom type="plane" size="0 0 0.1" rgba=".83 .87 .90 1"/>
+    <body name="cart" pos="0 0 .18">
+      <joint name="slide" type="slide" axis="1 0 0"/>
+      <geom type="box" size=".14 .09 .07" mass="1"
+            rgba=".10 .32 .47 1"/>
+      <body name="pole" pos="0 0 .07">
+        <joint name="hinge" type="hinge" axis="0 1 0"/>
+        <geom type="capsule" fromto="0 0 0 0 0 .60"
+              size=".017" mass=".2" rgba=".94 .43 .12 1"/>
+        <site pos="0 0 0" size=".027" rgba=".12 .16 .19 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="push" joint="slide" gear="1"
+           ctrllimited="true" ctrlrange="-20 20"/>
+  </actuator>
+</mujoco>
